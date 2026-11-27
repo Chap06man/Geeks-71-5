@@ -1,0 +1,19 @@
+<h1>{{ book_id.title }}</h1>
+
+<img src="{{ book_id.image2.url }}" width="300">
+
+<h2>Автор: {{ book_id.author }}</h2>
+
+<p>Жанр: {{ book_id.genre }}</p>
+
+<p>Описание: {{ book_id.description }}</p>
+
+<p>Количество страниц: {{ book_id.count_pages }}</p>
+
+<p>Дата создания: {{ book_id.created_data_book }}</p>
+
+<p>Дата добавление в список: {{ book_id.created_at }}</p>
+
+{% if book_id.audio_book %}
+    <a href="{{ book_id.audio_book }}">Аудиокнига</a>
+{% endif %}

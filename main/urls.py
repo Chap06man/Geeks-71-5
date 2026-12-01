@@ -25,6 +25,9 @@ from book.views import (
     book_list_view,
     book_detail_view
 )
+from cloth.views import thing_list_view
+from myShop.views import product_detail,product_list
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('about_me/', about_me_view),
@@ -32,6 +35,9 @@ urlpatterns = [
     path('date_time/', date_time_view),
     path('book_list/', book_list_view),
     path('book_detail/<int:id>/', book_detail_view),
+    path('thing_list/', thing_list_view),
+    path('product_list/',product_list),
+    path('product_detail/<int:id>/',product_detail)
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

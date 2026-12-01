@@ -1,0 +1,8 @@
+h1>Наши товары</h1>
+
+{% for product in products %}
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.price }}</p>
+
+    <a href="/product_detail/{{ product.id }}/">Подробнее</a>   
+{% endfor %}

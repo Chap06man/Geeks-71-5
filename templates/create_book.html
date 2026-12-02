@@ -1,0 +1,6 @@
+<h1> Добавить </h1>
+<form action="/create_book/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Добавить</button>
+</form>

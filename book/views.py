@@ -1,8 +1,42 @@
-from django.shortcuts import render,get_object_or_404
+from django.shortcuts import render,get_object_or_404,redirect
 from django.http.response import HttpResponse
 from django.utils import timezone
 from book.models import Book
+from book.forms import BookForm
 
+#create
+def create_book_view(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('/book_list/')
+    else:
+        form = BookForm()
+
+    return render(request, 'create_book.html', {'form': form})
+
+#update
+def update_book_view(request, id):
+    book_id = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST, request.FILES, instance=book_id)
+        if form.is_valid():
+            form.save()
+            return redirect('/book_list/')
+    else:
+        form = BookForm(instance=book_id)
+    return render(request, 'update_book.html', {'form': form, 'book_id': book_id})
+
+#delete
+def delete_book_view(request, id):
+    book_id = get_object_or_404(Book,id=id)
+    book_id.delete()
+    return redirect('/book_list/')
+
+
+
+#----------------------------------------------------------------------------------
 def about_me_view(request):
     if request.method == 'GET':
         return HttpResponse('Меня зовут Сардар и мне 19 лет')

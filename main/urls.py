@@ -23,7 +23,10 @@ from book.views import (
     favorite_writer_view,
     date_time_view,
     book_list_view,
-    book_detail_view
+    book_detail_view,
+    create_book_view,
+    delete_book_view,
+    update_book_view
 )
 from cloth.views import thing_list_view
 from myShop.views import product_detail,product_list
@@ -37,7 +40,11 @@ urlpatterns = [
     path('book_detail/<int:id>/', book_detail_view),
     path('thing_list/', thing_list_view),
     path('product_list/',product_list),
-    path('product_detail/<int:id>/',product_detail)
-]
+    path('product_detail/<int:id>/',product_detail),
+
+    #lesson4
+    path('create_book/',create_book_view),
+    path('book_list/<int:id>/delete/', delete_book_view),
+    path('book_list/<int:id>/update/', update_book_view)]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
